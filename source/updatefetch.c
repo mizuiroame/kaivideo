@@ -12,7 +12,7 @@
 #include "updaterelease.h"
 
 #define REPO "kaivideo"
-#define NRO_NAME "KaiVideo.nro"
+#define NRO_NAME UPDATE_NRO
 #define RELEASE_URL "https://api.github.com/repos/" UPDATE_OWNER "/" REPO "/releases/latest"
 #define ANSWER_MAX (512u * 1024)
 #define ANSWER_TIMEOUT_S 30L

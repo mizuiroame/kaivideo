@@ -15,6 +15,7 @@
 #include <stdint.h>
 
 #define UPDATE_OWNER "mizuiroame"
+#define UPDATE_NRO "KaiVideo.nro"  // The only file an update replaces, in sdmc:/switch/.
 #define UPDATE_EVERY_S (24 * 60 * 60)  // At most once a day.
 #define UPDATE_HEX_SIZE 65             // A SHA-256 in hex, and the NUL.
 #define UPDATE_TAG_MAX 32

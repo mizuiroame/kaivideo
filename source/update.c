@@ -7,6 +7,7 @@
 #include <strings.h>
 
 #define CARD "sdmc:/"
+#define LOOSE "sdmc:/switch/"
 #define BREWSTORE "sdmc:/brewstore/apps/"
 #define NRO_EXT ".nro"
 #define VERSION_PART_MAX 100000L  // A version number past this isn't a real one.
@@ -19,7 +20,12 @@ UpdatePlace updatePlaceOf(const char *nro_path)
     size_t length = strlen(nro_path), ext = sizeof(NRO_EXT) - 1;
     if (length <= ext || strcasecmp(nro_path + length - ext, NRO_EXT) != 0)
         return UPDATE_PLACE_UNKNOWN;
-    return strncmp(nro_path, BREWSTORE, sizeof(BREWSTORE) - 1) == 0 ? UPDATE_PLACE_BREWSTORE : UPDATE_PLACE_LOOSE;
+    if (strncasecmp(nro_path, BREWSTORE, sizeof(BREWSTORE) - 1) == 0)
+        return UPDATE_PLACE_BREWSTORE;
+    // Run from anywhere else, or as another file (hbmenu.nro, say): never replaced.
+    if (strncasecmp(nro_path, LOOSE, sizeof(LOOSE) - 1) != 0 || strcasecmp(strrchr(nro_path, '/') + 1, UPDATE_NRO) != 0)
+        return UPDATE_PLACE_UNKNOWN;
+    return UPDATE_PLACE_LOOSE;
 }
 
 bool updateDue(int64_t last_check, int64_t now)
